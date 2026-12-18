@@ -3,26 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La Tchadienne - Contact</title>
+  <meta name="description" content="Contact La Tchadienne or reserve a table online. Find our address, phone number, and opening hours in Indianapolis.">
+  <title>La Tchadienne - Contact and Reservations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
   <header>
+    <img src="logo.png" alt="La Tchadienne logo">
     <h1>La Tchadienne</h1>
+    <p>Traditional Chadian Food</p>
   </header>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="menu.html">Menu</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="contact.html">Contact</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
   </nav>
   <main>
-    <h2>Contact</h2>
-    <p>This page is under construction.</p>
+    <h2>Contact Us</h2>
+    <p>Address: 1234 Main Street, Indianapolis, IN 46204<br>
+       Phone: 317-555-0123</p>
+
+    <h3>Reserve a Table</h3>
+    <p>Fill out the form below and we will confirm your reservation. All fields are required.</p>
+    <form id="reservationForm" method="post" action="https://formspree.io/f/xdezlgaa">
+      <label for="myName">Full Name:</label>
+      <input type="text" name="name" id="myName" required>
+
+      <label for="myEmail">E-mail:</label>
+      <input type="email" name="email" id="myEmail" required>
+
+      <label for="myPhone">Phone (xxx-xxx-xxxx):</label>
+      <input type="tel" name="phone" id="myPhone" placeholder="317-555-1234" required>
+
+      <label for="myDate">Date:</label>
+      <input type="date" name="date" id="myDate" required>
+
+      <label for="myGuests">Number of Guests:</label>
+      <select name="guests" id="myGuests" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5 or more</option>
+      </select>
+
+      <label for="myMessage">Message:</label>
+      <textarea name="message" id="myMessage" rows="4" required></textarea>
+
+      <input type="submit" value="Reserve Now">
+    </form>
   </main>
   <footer>
-    Copyright &copy; 2026 La Tchadienne
+    <p>La Tchadienne &ndash; 1234 Main Street, Indianapolis, IN 46204 &ndash; 317-555-0123</p>
+    <p>Follow us:
+      <a href="https://www.facebook.com" target="_blank">Facebook</a> |
+      <a href="https://www.instagram.com" target="_blank">Instagram</a> |
+      <a href="https://www.google.com/maps" target="_blank">Google Maps</a>
+    </p>
+    <p>Copyright &copy; 2026 Djamal Miss</p>
   </footer>
+  <script>
+    document.getElementById("reservationForm").onsubmit = function() {
+      var phone = document.getElementById("myPhone").value;
+      var pattern = /^\d{3}-\d{3}-\d{4}$/;
+      if (!pattern.test(phone)) {
+        alert("Please enter your phone number in xxx-xxx-xxxx format.");
+        document.getElementById("myPhone").focus();
+        return false;
+      }
+      return true;
+    };
+  </script>
 </body>
 </html>
