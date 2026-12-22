@@ -106,8 +106,8 @@ tr:hover td { background-color: #FFEFB0; }
 .recipe { display: none;
           padding: 0 1em 1em;
           font-size: .9em;
-          text-align: left; }
-.recipe h4 { color: #C60C30; margin: .5em 0 .2em; }
+          text-align: left; font-weight: 400; color: #333333; }
+.recipe h3 { color: #C60C30; margin: .5em 0 .2em; font-size: 1em; }
 .gallery figure.open .recipe { display: block; }
 /* ===== Form ===== */
 form { display: flex;
