@@ -122,3 +122,6 @@ tr:nth-of-type(odd) { background-color: #D2B48E; }
     nav ul { flex-direction: column; }
   }
 }
+#menuTable input[type="number"] { width: 60px; padding: 4px; }
+#menuTable td { vertical-align: middle; }
+#total { font-size: 1.2em; }
