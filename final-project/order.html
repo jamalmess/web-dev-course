@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order online at La Tchadienne: choose your favorite Chadian dishes and see your total instantly.">
+  <title>La Tchadienne - Order Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="La Tchadienne logo">
+    <h1>La Tchadienne</h1>
+    <p>Traditional Chadian Food</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="order.html">Order</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h2>Order Online</h2>
+    <p>Enter how many of each dish you would like, then click <strong>Calculate Total</strong>.</p>
+    <table>
+      <tr>
+        <th>Dish</th>
+        <th>Price</th>
+        <th>Quantity</th>
+      </tr>
+      <tr>
+        <td><label for="q1">Boule &amp; Gombo</label></td>
+        <td>$13.99</td>
+        <td><input class="qty" type="number" id="q1" min="0" value="0" data-price="13.99"></td>
+      </tr>
+      <tr>
+        <td><label for="q2">Daraba</label></td>
+        <td>$11.99</td>
+        <td><input class="qty" type="number" id="q2" min="0" value="0" data-price="11.99"></td>
+      </tr>
+      <tr>
+        <td><label for="q3">Grilled Skewers</label></td>
+        <td>$12.99</td>
+        <td><input class="qty" type="number" id="q3" min="0" value="0" data-price="12.99"></td>
+      </tr>
+      <tr>
+        <td><label for="q4">Karkanji</label></td>
+        <td>$3.99</td>
+        <td><input class="qty" type="number" id="q4" min="0" value="0" data-price="3.99"></td>
+      </tr>
+    </table>
+    <button type="button" id="calcButton" class="calc-btn">Calculate Total</button>
+    <p id="orderTotal" class="order-total"></p>
+    <p>Ready to order? <a href="contact.html">Contact us</a> or call 317-555-0123.</p>
+  </main>
+  <footer>
+    <p>La Tchadienne &ndash; 1234 Main Street, Indianapolis, IN 46204 &ndash; 317-555-0123</p>
+    <p>Follow us:
+      <a href="https://www.facebook.com" target="_blank">Facebook</a> |
+      <a href="https://www.instagram.com" target="_blank">Instagram</a> |
+      <a href="https://www.google.com/maps" target="_blank">Google Maps</a>
+    </p>
+    <p>Copyright &copy; 2026 Djamal Miss</p>
+  </footer>
+  <script>
+    document.getElementById("calcButton").onclick = function() {
+      var items = document.querySelectorAll(".qty");
+      var total = 0;
+      for (var i = 0; i < items.length; i++) {
+        var quantity = Number(items[i].value);
+        if (isNaN(quantity) || quantity < 0) {
+          quantity = 0;
+        }
+        total = total + quantity * Number(items[i].getAttribute("data-price"));
+      }
+      document.getElementById("orderTotal").textContent =
+        "Your total is $" + total.toFixed(2);
+    };
+  </script>
+</body>
+</html>

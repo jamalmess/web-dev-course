@@ -136,7 +136,20 @@ input[type="submit"] { background-color: #C60C30;
                        cursor: pointer;
                        transition: background-color .3s; }
 input[type="submit"]:hover { background-color: #002664; }
-
+.qty { width: 80px; margin-bottom: 0; }
+.calc-btn { background-color: #C60C30;
+            color: #FFFFFF;
+            border: none;
+            padding: .8em 1.5em;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer; }
+.calc-btn:hover { background-color: #002664; }
+.order-total { font-size: 1.4em;
+               font-weight: 700;
+               color: #002664; }
 /* ===== Footer ===== */
 footer { background-color: #C60C30;
          color: #FFFFFF;
